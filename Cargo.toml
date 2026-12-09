@@ -1,10 +1,10 @@
 [package]
-name = "sigmaos_usbutils"
+name = "sigmaos-usbutils"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS component: SigmaOS-usbutils"
+description = "usbutils(1)-compatible USB device listing tools"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-usbutils"
 license = "GPL-3.0-or-later"
 keywords = ["sigmaos", "os", "systems"]
@@ -12,9 +12,13 @@ categories = ["os"]
 publish = false
 
 [lib]
-name = "sigmaos_usbutils_lib"
+name = "sigmaos_usbutils"
 path = "src/lib.rs"
 crate-type = ["rlib"]
+
+[[bin]]
+name = "lsusb"
+path = "src/main.rs"
 
 [dependencies]
 thiserror = "1.0"
