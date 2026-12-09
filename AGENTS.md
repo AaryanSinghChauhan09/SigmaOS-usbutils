@@ -20,12 +20,8 @@ cargo fmt --check
 
 ## Component notes
 
-- pkg-config-compatible `.pc` parser/resolver: `Name:`/`Version:` fields,
-  `key=value` variables, `${var}`/`${pcfiledir}` expansion, `Requires` /
-  `Requires.private` recursion (comma and whitespace separated, version
-  constraints `= != < <= > >=`), `--cflags/--libs/--static/--modversion/
-  --exists/--variable/--atleast-version/--exact-version/--print-requires`.
-- Search path: `PKG_CONFIG_PATH`, `PKG_CONFIG_LIBDIR`, then compiled-in
-  defaults; `*`/`?` glob expansion in path components.
-- System default dirs (`/usr/include`, `/usr/lib`, ...) filtered from
-  output like upstream pkg-config.
+- lsusb(1)-compatible USB lister: reads the Linux sysfs USB tree
+  (`/sys/bus/usb/devices`) and renders `Bus NNN Device NNN: ID
+  vvvv:pppp ...` lines.
+- `-t` topology/driver view, `-v` verbose attributes, `-s`/`-d`
+  bus/device filters.
