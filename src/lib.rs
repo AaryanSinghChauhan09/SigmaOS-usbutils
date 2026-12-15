@@ -54,12 +54,18 @@ pub struct UsbDevice {
 
 /// Read a sysfs attribute file, trimmed.
 fn attr(dir: &Path, name: &str) -> Option<String> {
-    fs::read_to_string(dir.join(name)).ok().map(|s| s.trim().to_string())
+    fs::read_to_string(dir.join(name))
+        .ok()
+        .map(|s| s.trim().to_string())
 }
 
 /// Parse one device directory under sysfs.
 pub fn parse_device_dir(dir: &Path) -> ComponentResult<Option<UsbDevice>> {
-    let name = dir.file_name().and_then(|n| n.to_str()).unwrap_or("").to_string();
+    let name = dir
+        .file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or("")
+        .to_string();
     if name.is_empty() || name.contains('.') && !name.contains('-') {
         // Interface dirs like "1-2:1.0" contain ':' — skip those too.
     }
@@ -68,14 +74,20 @@ pub fn parse_device_dir(dir: &Path) -> ComponentResult<Option<UsbDevice>> {
     }
     let is_root_hub = name.starts_with("usb") && name[3..].chars().all(|c| c.is_ascii_digit());
     let bus: u32 = if is_root_hub {
-        name[3..].parse().map_err(|_| ComponentError::Malformed("bus num"))?
+        name[3..]
+            .parse()
+            .map_err(|_| ComponentError::Malformed("bus num"))?
     } else {
-        name.split('-').next().and_then(|s| s.parse().ok())
+        name.split('-')
+            .next()
+            .and_then(|s| s.parse().ok())
             .ok_or(ComponentError::Malformed("bus num"))?
     };
     let id_vendor = attr(dir, "idVendor").ok_or(ComponentError::Malformed("idVendor"))?;
     let id_product = attr(dir, "idProduct").ok_or(ComponentError::Malformed("idProduct"))?;
-    let devnum = attr(dir, "devnum").and_then(|s| s.parse().ok()).unwrap_or(0);
+    let devnum = attr(dir, "devnum")
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(0);
     Ok(Some(UsbDevice {
         name,
         bus,
@@ -140,7 +152,10 @@ pub fn format_device(d: &UsbDevice) -> String {
 
 /// `-t` topology: bus → devices with driver names.
 /// `drivers` maps sysfs dir name → driver name (from `driver` symlink).
-pub fn format_tree(devices: &[UsbDevice], drivers: &std::collections::BTreeMap<String, String>) -> Vec<String> {
+pub fn format_tree(
+    devices: &[UsbDevice],
+    drivers: &std::collections::BTreeMap<String, String>,
+) -> Vec<String> {
     let mut lines = Vec::new();
     let mut by_bus: std::collections::BTreeMap<u32, Vec<&UsbDevice>> = Default::default();
     for d in devices {
@@ -150,19 +165,29 @@ pub fn format_tree(devices: &[UsbDevice], drivers: &std::collections::BTreeMap<S
         lines.push(format!("/:  Bus {:02}.{}", bus, "/"));
         for d in devs {
             let drv = drivers.get(&d.name).cloned().unwrap_or_else(|| "?".into());
-            let cls = if d.is_root_hub { "root hub".to_string() } else { format!("{}:{}", d.id_vendor, d.id_product) };
+            let cls = if d.is_root_hub {
+                "root hub".to_string()
+            } else {
+                format!("{}:{}", d.id_vendor, d.id_product)
+            };
             let _ = cls;
-            lines.push(format!("    |__ Port {:03}: Dev {}, If 0, Class={}, Driver={}", d.devnum, d.devnum, cls, drv));
+            lines.push(format!(
+                "    |__ Port {:03}: Dev {}, If 0, Class={}, Driver={}",
+                d.devnum, d.devnum, cls, drv
+            ));
         }
     }
     // collapse the odd first line
-    let fixed: Vec<String> = lines.into_iter().map(|l| {
-        if l.starts_with("/:  Bus") {
-            l.replacen("/:  Bus", "/:", 1)
-        } else {
-            l
-        }
-    }).collect();
+    let fixed: Vec<String> = lines
+        .into_iter()
+        .map(|l| {
+            if l.starts_with("/:  Bus") {
+                l.replacen("/:  Bus", "/:", 1)
+            } else {
+                l
+            }
+        })
+        .collect();
     fixed
 }
 
@@ -192,7 +217,11 @@ pub fn scan_drivers(root: &Path) -> std::collections::BTreeMap<String, String> {
 }
 
 /// Apply `-s`/`-d` filters.
-pub fn filter(devices: &[UsbDevice], bus_dev: Option<(u32, u32)>, vid_pid: Option<(String, String)>) -> Vec<UsbDevice> {
+pub fn filter(
+    devices: &[UsbDevice],
+    bus_dev: Option<(u32, u32)>,
+    vid_pid: Option<(String, String)>,
+) -> Vec<UsbDevice> {
     devices
         .iter()
         .filter(|d| {
