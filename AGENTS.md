@@ -25,3 +25,7 @@ cargo fmt --check
   vvvv:pppp ...` lines.
 - `-t` topology/driver view, `-v` verbose attributes, `-s`/`-d`
   bus/device filters.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-usbutils-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
