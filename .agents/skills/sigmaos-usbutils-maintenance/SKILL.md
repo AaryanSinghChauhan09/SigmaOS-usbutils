@@ -1,6 +1,6 @@
 ---
 name: sigmaos-usbutils-maintenance
-description: Maintain SigmaOS-usbutils (system): usbutils(1)-compatible USB device listing tools (lsusb)
+description: "Maintain SigmaOS-usbutils (system): usbutils(1)-compatible USB device listing tools (lsusb)"
 ---
 
 # SigmaOS-usbutils Maintenance & Parity Skill
