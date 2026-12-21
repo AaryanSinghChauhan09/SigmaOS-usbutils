@@ -8,7 +8,7 @@ description = "usbutils(1)-compatible USB device listing tools (lsusb)"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["lsusb", "sigmaos-usbutils"]
 depends_on = []
 
 [maturity]
