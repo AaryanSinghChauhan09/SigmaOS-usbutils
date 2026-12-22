@@ -6,7 +6,7 @@ usbutils(1)-compatible USB device listing tools (lsusb)
 
 SigmaOS-usbutils is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** implemented
 
-**Provides:** `component`
+**Provides:** `lsusb`, `sigmaos-usbutils`
 
 **Depends on:** (none)
 
