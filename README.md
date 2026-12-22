@@ -6,7 +6,7 @@ usbutils(1)-compatible USB device listing tools (lsusb)
 - **Engine:** usbutils
 - **Tier:** 2
 - **Language:** Rust
-- **Provides:** component
+- **Provides:** `lsusb`, `sigmaos-usbutils`
 
 Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
 multi-repository component ecosystem.
