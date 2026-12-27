@@ -112,7 +112,7 @@ pub fn scan(root: &Path) -> ComponentResult<Vec<UsbDevice>> {
             out.push(dev);
         }
     }
-    out.sort_by(|a, b| (a.bus, a.devnum).cmp(&(b.bus, b.devnum)));
+    out.sort_by_key(|a| (a.bus, a.devnum));
     Ok(out)
 }
 
