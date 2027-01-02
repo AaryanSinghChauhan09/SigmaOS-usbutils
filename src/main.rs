@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! sigmaos-usbutils — lsusb(1)-compatible CLI.
 
 use sigmaos_usbutils::{
