@@ -1,6 +1,7 @@
 ## SigmaOS-usbutils
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-usbutils — Development Plan
 - [usbutils_Wiki](usbutils_Wiki.md) — SigmaOS-usbutils Component Wiki
 
 ## Fleet
